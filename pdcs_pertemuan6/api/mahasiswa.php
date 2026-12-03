@@ -178,12 +178,12 @@ switch ($method) {
         //cek nim apakah nim sudah ada belum di table mahasiswa
         $cek_nim = mysqli_query($koneksi, "SELECT id FROM mahasiswa WHERE nim = '$nim'");
         if (mysqli_num_rows($cek_nim) > 0) {
-            sendResponse(false, "NIM sudah terdaftar", null, 400);
+            sendResponse(false, "NIM sudah terdaftar", null, 409);
         }
 
         //insert data mahasiswa
         $stmt = mysqli_prepare($koneksi, "INSERT INTO mahasiswa (nama, nim, jurusan_id, created_at) VALUES (?, ?, ?, CURDATE())");
-        mysqli_stmt_bind_param($stmt, "ssii", $nama, $nim, $jurusan_id);
+        mysqli_stmt_bind_param($stmt, "ssi", $nama, $nim, $jurusan_id);
         if (mysqli_stmt_execute($stmt)) {
             sendResponse(
                 true,
